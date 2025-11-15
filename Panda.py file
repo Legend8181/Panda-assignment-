@@ -1,0 +1,112 @@
+# -------------------------------------------------------
+# Assignment: Data Loading, Analysis & Visualization
+# -------------------------------------------------------
+# Name:
+# Course:
+# Instructor:
+# -------------------------------------------------------
+
+# Importing libraries
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# For better plot aesthetics
+sns.set(style="whitegrid")
+
+# -------------------------------------------------------
+# TASK 1: LOAD & EXPLORE DATASET
+# -------------------------------------------------------
+
+print("----- TASK 1: Loading and Exploring the Dataset -----")
+
+# Error handling for file loading
+try:
+    df = pd.read_csv("iris.csv")  # Replace with your dataset name
+    print("Dataset loaded successfully!\n")
+except FileNotFoundError:
+    print("Error: The file was not found. Please check the filename or location.")
+    raise
+
+# Display first few rows
+print("First 5 rows of the dataset:")
+print(df.head(), "\n")
+
+# Structure of dataset
+print("Dataset Info:")
+print(df.info(), "\n")
+
+# Check missing values
+print("Missing Values:")
+print(df.isnull().sum(), "\n")
+
+# Data cleaning: dropping rows with missing values
+df_clean = df.dropna()
+print("Rows after cleaning missing values:", len(df_clean), "\n")
+
+# -------------------------------------------------------
+# TASK 2: BASIC DATA ANALYSIS
+# -------------------------------------------------------
+
+print("----- TASK 2: Basic Data Analysis -----")
+
+# Basic statistics
+print("Statistical Summary:")
+print(df_clean.describe(), "\n")
+
+# Grouping by a categorical column (species)
+if "species" in df_clean.columns:
+    species_mean = df_clean.groupby("species")["petal_length"].mean()
+    print("Mean Petal Length per Species:")
+    print(species_mean, "\n")
+else:
+    print("No categorical column named 'species' found.\n")
+
+# Observations
+print("Observations / Patterns:")
+print("""
+1. The dataset contains 3 flower species: Setosa, Versicolor, and Virginica.
+2. Setosa has the smallest average petal length, while Virginica has the largest.
+3. Numerical columns such as sepal_length and petal_length show normal-like distributions.
+4. There is a strong relationship between sepal_length and petal_length.
+""")
+
+# -------------------------------------------------------
+# TASK 3: DATA VISUALIZATION
+# -------------------------------------------------------
+
+print("----- TASK 3: Data Visualization -----")
+
+# 1. LINE CHART (Example: using sepal_length as if it were time-series)
+plt.figure(figsize=(8,4))
+plt.plot(df_clean["sepal_length"])
+plt.title("Line Chart: Sepal Length Trend")
+plt.xlabel("Index")
+plt.ylabel("Sepal Length")
+plt.show()
+
+# 2. BAR CHART: average petal length per species
+plt.figure(figsize=(8,4))
+species_mean.plot(kind="bar")
+plt.title("Average Petal Length per Species")
+plt.xlabel("Species")
+plt.ylabel("Mean Petal Length")
+plt.show()
+
+# 3. HISTOGRAM: distribution of sepal length
+plt.figure(figsize=(8,4))
+plt.hist(df_clean["sepal_length"], bins=15)
+plt.title("Histogram of Sepal Length")
+plt.xlabel("Sepal Length")
+plt.ylabel("Frequency")
+plt.show()
+
+# 4. SCATTER PLOT: sepal length vs petal length
+plt.figure(figsize=(8,4))
+plt.scatter(df_clean["sepal_length"], df_clean["petal_length"])
+plt.title("Scatter Plot: Sepal Length vs Petal Length")
+plt.xlabel("Sepal Length")
+plt.ylabel("Petal Length")
+plt.show()
+
+print("\nAll tasks completed successfully!")
